@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!--
+============================================================================
+PERSONNALISATION DES IMAGES ET DE LA VIDÉO
+Placez vos fichiers dans les dossiers images/ et videos/ à côté de index.html.
+Noms de fichiers attendus :
+  images/logo.png             -> logo (écran d'introduction + menu)
+  images/accueil.jpg          -> image d'affiche de la vidéo d'accueil
+  images/modele-01.jpg        -> photo du modèle 1
+  images/modele-02.jpg        -> photo du modèle 2
+  images/modele-03.jpg        -> photo du modèle 3
+  images/qui-sommes-nous.jpg -> photo de la page « Qui sommes-nous ? »
+  videos/hero-nithal.mp4      -> vidéo de fond de la page d'accueil (facultative)
+============================================================================
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NITHAL — Site en cours de construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-black text-white font-sans antialiased selection:bg-white/20 selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. ÉCRAN D'INTRODUCTION
+    ====================================================================== -->
+    <div id="splash-screen" class="fixed inset-0 z-50 bg-[#000000] flex items-center justify-center transition-opacity duration-1000 ease-in-out">
+        <div id="splash-logo" class="flex flex-col items-center opacity-0 scale-95 transition-all duration-1000 ease-out">
+            <img src="images/logo.png" alt="Logo Nithal"
+                 class="w-40 h-32 sm:w-56 sm:h-40 object-contain mb-5 drop-shadow-[0_0_22px_rgba(255,255,255,0.22)]"
+                 onerror="this.style.display='none'">
+            <span class="text-xl sm:text-2xl font-light tracking-[0.45em] uppercase text-white pl-[0.45em]">
+                NITHAL
+            </span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. MENU DE NAVIGATION
+    ====================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 h-20 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="w-full h-full px-6 sm:px-10 lg:px-14 flex items-center justify-between">
+            <button type="button" onclick="navigateTo('accueil')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+                <img src="images/logo.png" alt="Logo Nithal"
+                     class="w-36 h-14 sm:w-44 sm:h-16 object-contain transition-transform duration-500 group-hover:scale-105"
+                     onerror="this.style.display='none'">
+                <span class="text-base sm:text-lg font-normal tracking-[0.32em] uppercase text-white">
+                    NITHAL
+                </span>
+            </button>
+
+            <nav class="hidden lg:flex items-center space-x-8 xl:space-x-10" aria-label="Menu principal">
+                <button type="button" data-route="nos-modeles" disabled aria-disabled="true"
+                        class="nav-tab text-sm font-normal text-zinc-600 cursor-not-allowed opacity-45 py-1 border-b border-transparent select-none">
+                    nos modèles
+                </button>
+                <button type="button" data-route="qui-sommes-nous" disabled aria-disabled="true"
+                        class="nav-tab text-sm font-normal text-zinc-600 cursor-not-allowed opacity-45 py-1 border-b border-transparent select-none">
+                    qui somme nous ?
+                </button>
+                <button type="button" data-route="faq" disabled aria-disabled="true"
+                        class="nav-tab text-sm font-normal text-zinc-600 cursor-not-allowed opacity-45 py-1 border-b border-transparent select-none">
+                    FAQ
+                </button>
+                <button type="button" data-route="developpement" disabled aria-disabled="true"
+                        class="nav-tab text-sm font-normal text-zinc-600 cursor-not-allowed opacity-45 py-1 border-b border-transparent select-none">
+                    développement
+                </button>
+                <button type="button" data-route="nous-contacter" onclick="navigateTo('nous-contacter')"
+                        class="nav-tab text-sm font-normal text-zinc-300 hover:text-white transition-colors py-1 border-b border-transparent">
+                    nous contacter
+                </button>
+            </nav>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Menu" class="lg:hidden p-2.5 text-zinc-300 hover:text-white focus:outline-none">
+                <svg id="burger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" class="hidden lg:hidden bg-black/95 backdrop-blur-xl border-b border-white/10 px-6 py-6 space-y-4">
+            <button type="button" disabled aria-disabled="true" class="block w-full text-left py-2 text-base text-zinc-600 cursor-not-allowed opacity-45">nos modèles</button>
+            <button type="button" disabled aria-disabled="true" class="block w-full text-left py-2 text-base text-zinc-600 cursor-not-allowed opacity-45">qui somme nous ?</button>
+            <button type="button" disabled aria-disabled="true" class="block w-full text-left py-2 text-base text-zinc-600 cursor-not-allowed opacity-45">FAQ</button>
+            <button type="button" disabled aria-disabled="true" class="block w-full text-left py-2 text-base text-zinc-600 cursor-not-allowed opacity-45">développement</button>
+            <button type="button" onclick="navigateTo('nous-contacter')" class="block w-full text-left py-2 text-base text-zinc-300 hover:text-white">nous contacter</button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. ACCUEIL VIDÉO (100vh)
+    ====================================================================== -->
+    <main id="view-accueil" class="page-view relative w-full h-screen pt-20 overflow-hidden bg-black">
+        <div class="relative w-full h-full overflow-hidden bg-neutral-950">
+            <video id="main-hero-video" class="absolute inset-0 w-full h-full object-cover z-0" autoplay muted loop playsinline poster="images/accueil.jpg">
+                <source src="videos/hero-nithal.mp4" type="video/mp4">
+            </video>
+
+            <canvas id="ambient-bg-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-35 z-10"></canvas>
+
+            <div class="absolute inset-0 bg-black/60 pointer-events-none z-20"></div>
+
+            <!-- Message central sur la vidéo -->
+            <div class="absolute inset-0 z-30 flex items-center justify-center px-6 text-center pointer-events-none">
+                <div class="pointer-events-auto max-w-2xl w-full px-7 py-9 sm:px-10 sm:py-11 rounded-2xl bg-black/70 backdrop-blur-md border border-white/15 space-y-5 shadow-2xl">
+                    <p class="text-xs uppercase tracking-[0.28em] text-zinc-400">Nithal</p>
+                    <h1 class="text-2xl sm:text-4xl font-light tracking-wide text-white">
+                        site en cours de construction
+                    </h1>
+                    <p class="text-sm sm:text-base text-zinc-200 font-light">
+                        Thoma Nathan - Président de Nithal
+                    </p>
+                    <div class="pt-2">
+                        <button type="button" onclick="navigateTo('nous-contacter')"
+                                class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-white text-black font-medium text-sm tracking-wide shadow-xl hover:bg-zinc-200 transition-all duration-300">
+                            <span>Accéder à la page contact</span>
+                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="triggerSplashIntro()"
+                    class="absolute bottom-6 left-6 sm:bottom-8 sm:left-10 z-30 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/15 text-xs text-zinc-300 hover:text-white transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>Rejouer l'intro</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         4. PAGES TEMPORAIREMENT INACCESSIBLES
+    ====================================================================== -->
+    <section id="view-nos-modeles" class="page-view hidden min-h-screen pt-28 pb-20 px-6 sm:px-10 lg:px-14 bg-neutral-950">
+        <div class="max-w-3xl mx-auto text-center py-20 space-y-5">
+            <h1 class="text-3xl font-light text-white">site en cours de construction</h1>
+            <p class="text-zinc-400">Thoma Nathan - Président de Nithal</p>
+            <button type="button" onclick="navigateTo('accueil')" class="px-6 py-3 rounded-full bg-white text-black text-sm font-medium">
+                Retour à l'accueil
+            </button>
+        </div>
+    </section>
+
+    <section id="view-qui-sommes-nous" class="page-view hidden min-h-screen pt-28 pb-20 px-6 sm:px-10 lg:px-14 bg-neutral-950">
+        <div class="max-w-3xl mx-auto text-center py-20 space-y-5">
+            <h1 class="text-3xl font-light text-white">site en cours de construction</h1>
+            <p class="text-zinc-400">Thoma Nathan - Président de Nithal</p>
+            <button type="button" onclick="navigateTo('accueil')" class="px-6 py-3 rounded-full bg-white text-black text-sm font-medium">
+                Retour à l'accueil
+            </button>
+        </div>
+    </section>
+
+    <section id="view-faq" class="page-view hidden min-h-screen pt-28 pb-20 px-6 sm:px-10 lg:px-14 bg-neutral-950">
+        <div class="max-w-3xl mx-auto text-center py-20 space-y-5">
+            <h1 class="text-3xl font-light text-white">site en cours de construction</h1>
+            <p class="text-zinc-400">Thoma Nathan - Président de Nithal</p>
+            <button type="button" onclick="navigateTo('accueil')" class="px-6 py-3 rounded-full bg-white text-black text-sm font-medium">
+                Retour à l'accueil
+            </button>
+        </div>
+    </section>
+
+    <section id="view-developpement" class="page-view hidden min-h-screen pt-28 pb-20 px-6 sm:px-10 lg:px-14 bg-neutral-950">
+        <div class="max-w-3xl mx-auto text-center py-20 space-y-5">
+            <h1 class="text-3xl font-light text-white">site en cours de construction</h1>
+            <p class="text-zinc-400">Thoma Nathan - Président de Nithal</p>
+            <button type="button" onclick="navigateTo('accueil')" class="px-6 py-3 rounded-full bg-white text-black text-sm font-medium">
+                Retour à l'accueil
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PAGE CONTACT
+    ====================================================================== -->
+    <section id="view-nous-contacter" class="page-view hidden min-h-screen pt-28 pb-20 px-6 sm:px-10 lg:px-14 bg-neutral-950">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-white/10">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-zinc-400 mb-2">Nithal — Site en cours de construction</p>
+                    <h1 class="text-3xl sm:text-5xl font-light text-white">Nous contacter</h1>
+                </div>
+                <button type="button" onclick="navigateTo('accueil')" class="self-start sm:self-auto text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">
+                    ← Retour à l'accueil
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                <div class="p-6 rounded-2xl bg-zinc-900/60 border border-white/10 space-y-1.5">
+                    <span class="block text-xs uppercase tracking-wider text-zinc-400">Téléphone</span>
+                    <a href="tel:0771203966" class="text-base font-medium text-white hover:underline">07.71.20.39.66</a>
+                </div>
+                <div class="p-6 rounded-2xl bg-zinc-900/60 border border-white/10 space-y-1.5">
+                    <span class="block text-xs uppercase tracking-wider text-zinc-400">Adresse mail</span>
+                    <a href="mailto:contact.nithal@gmail.com" class="text-base font-medium text-white hover:underline break-all">contact.nithal@gmail.com</a>
+                </div>
+                <div class="p-6 rounded-2xl bg-zinc-900/60 border border-white/10 space-y-1.5">
+                    <span class="block text-xs uppercase tracking-wider text-zinc-400">Adresse</span>
+                    <p class="text-base font-medium text-white">25 rue des prés 67120 Duppigheim</p>
+                </div>
+            </div>
+
+            <form id="contact-form" class="mt-8 space-y-6 bg-zinc-900/60 border border-white/10 p-6 sm:p-10 rounded-2xl">
+            </form>
+        </div>
+    </section>
+
+    <script>
+        const ALLOWED_ROUTES = ['accueil', 'nous-contacter'];
+
+        function triggerSplashIntro() {
+            const splash = document.getElementById('splash-screen');
+            const logo = document.getElementById('splash-logo');
+
+            splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            splash.classList.add('opacity-100');
+            logo.classList.remove('opacity-100', 'scale-100');
+            logo.classList.add('opacity-0', 'scale-95');
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    logo.classList.remove('opacity-0', 'scale-95');
+                    logo.classList.add('opacity-100', 'scale-100');
+                }, 120);
+            });
+
+            setTimeout(() => {
+                splash.classList.remove('opacity-100');
+                splash.classList.add('opacity-0', 'pointer-events-none');
+            }, 1900);
+
+            setTimeout(() => {
+                splash.classList.add('hidden');
+            }, 2950);
+        }
+
+        function navigateTo(route) {
+            if (!ALLOWED_ROUTES.includes(route)) {
+                return;
+            }
+
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+
+            const targetView = document.getElementById('view-' + route);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                if (tab.getAttribute('data-route') === route) {
+                    tab.classList.remove('text-zinc-300', 'border-transparent');
+                    tab.classList.add('text-white', 'border-white');
+                } else if (!tab.disabled) {
+                    tab.classList.remove('text-white', 'border-white');
+                    tab.classList.add('text-zinc-300', 'border-transparent');
+                }
+            });
+
+            const drawer = document.getElementById('mobile-drawer');
+            if (!drawer.classList.contains('hidden')) {
+                drawer.classList.add('hidden');
+                document.getElementById('burger-icon').classList.remove('hidden');
+                document.getElementById('close-icon').classList.add('hidden');
+            }
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const drawer = document.getElementById('mobile-drawer');
+            const burger = document.getElementById('burger-icon');
+            const close = document.getElementById('close-icon');
+            const isHidden = drawer.classList.contains('hidden');
+
+            drawer.classList.toggle('hidden', !isHidden);
+            burger.classList.toggle('hidden', isHidden);
+            close.classList.toggle('hidden', !isHidden);
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const confirmation = document.getElementById('contact-confirmation');
+            confirmation.classList.remove('hidden');
+            this.reset();
+            setTimeout(() => confirmation.classList.add('hidden'), 5000);
+        });
+
+        function initAmbientCanvas() {
+            const canvas = document.getElementById('ambient-bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h;
+
+            function resize() {
+                w = canvas.width = canvas.offsetWidth;
+                h = canvas.height = canvas.offsetHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            let offset = 0;
+            function animateLines() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.lineWidth = 1;
+                offset = (offset + 0.3) % 80;
+
+                for (let x = offset; x < w; x += 80) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, h);
+                    ctx.stroke();
+                }
+                requestAnimationFrame(animateLines);
+            }
+            animateLines();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            triggerSplashIntro();
+            initAmbientCanvas();
+        });
+    </script>
+</body>
+</html>
